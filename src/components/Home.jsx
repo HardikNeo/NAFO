@@ -6,12 +6,14 @@ import { homeImages } from "../lib/homeImages.js";
 const timeline = [
   { label: "Pre Nationals", status: "completed" },
   { label: "Nationals", status: "upcoming" },
+  { label: "NAFO Bootcamp", status: "ongoing" },
 ];
 
 const STATUS = {
   tbd: { label: "To be decided", dot: "bg-brand-slate", text: "text-brand-slate" },
   upcoming: { label: "Upcoming", dot: "bg-brand-teal", text: "text-brand-teal" },
   live: { label: "Live", dot: "bg-brand-sienna", text: "text-brand-sienna" },
+  ongoing: { label: "Ongoing", dot: "bg-brand-sienna", text: "text-brand-sienna" },
   completed: { label: "Completed", dot: "bg-brand-navy/40", text: "text-brand-navy/40" },
 };
 
@@ -20,6 +22,7 @@ function getStatus(item) {
 }
 
 function getOverallStatus() {
+  if (timeline.some((item) => getStatus(item) === "ongoing")) return "ongoing";
   if (timeline.some((item) => getStatus(item) === "live")) return "live";
   if (timeline.some((item) => getStatus(item) === "upcoming")) return "upcoming";
   if (timeline.every((item) => getStatus(item) === "completed")) return "completed";
@@ -99,7 +102,7 @@ export default function Home() {
                     <li key={item.label} className="flex items-center gap-6 px-8 py-6">
                       <span
                         className={`font-serif text-2xl font-bold ${
-                          status === "live"
+                          status === "live" || status === "ongoing"
                             ? "text-brand-sienna"
                             : status === "completed"
                               ? "text-brand-navy/40"
