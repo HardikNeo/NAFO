@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { fetchNoticeById } from "../lib/notices.js";
 import NoticeImage from "./NoticeImage.jsx";
+import NoticeResults from "./NoticeResults.jsx";
 
 function formatDate(dateString) {
   const date = new Date(dateString);
@@ -10,6 +11,61 @@ function formatDate(dateString) {
     month: "short",
     year: "numeric",
   });
+}
+
+function NoticeBody({ text }) {
+  const blocks = String(text ?? "")
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="mt-8 space-y-5 text-lg leading-relaxed text-brand-navy/80">
+      {blocks.map((block, index) => {
+        const lines = block
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+        const isList =
+          lines.length > 0 && lines.every((line) => /^[•\-*]\s+/.test(line));
+
+        if (isList) {
+          return (
+            <ul
+              key={index}
+              className="list-disc space-y-2 pl-6 marker:text-brand-sienna"
+            >
+              {lines.map((line, lineIndex) => (
+                <li key={lineIndex}>{line.replace(/^[•\-*]\s+/, "")}</li>
+              ))}
+            </ul>
+          );
+        }
+
+        const isSubheading =
+          lines.length === 1 &&
+          lines[0].length <= 60 &&
+          !/[.!?:]$/.test(lines[0]);
+
+        if (isSubheading) {
+          return (
+            <h2
+              key={index}
+              className="pt-3 text-2xl font-black tracking-tight text-brand-navy"
+            >
+              {lines[0]}
+            </h2>
+          );
+        }
+
+        return (
+          <p key={index} className="whitespace-pre-line">
+            {lines.join("\n")}
+          </p>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function NoticeDetail() {
@@ -88,11 +144,11 @@ export default function NoticeDetail() {
             <h1 className="mt-5 text-4xl font-black tracking-tight text-brand-navy sm:text-5xl">
               {notice.title}
             </h1>
-            <p className="mt-8 text-lg leading-relaxed text-brand-navy/80">
-              {notice.description}
-            </p>
+            <NoticeBody text={notice.description} />
           </div>
         </article>
+
+        {notice.showResults ? <NoticeResults /> : null}
       </div>
     </section>
   );

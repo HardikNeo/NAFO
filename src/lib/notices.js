@@ -21,6 +21,7 @@ function mapNotice(id, data) {
     description: data.description ?? "",
     imageUrl:
       data.imageUrl ?? data.imageURL ?? data.image_url ?? data.image ?? "",
+    showResults: data.showResults === true,
   };
 }
 

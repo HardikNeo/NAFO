@@ -101,6 +101,7 @@ collection (see `FIREBASE_SETUP.md`). Each document has these fields:
 | `date`        | string | `YYYY-MM-DD`, newest shows first                                 |
 | `description` | string | The notice body text                                             |
 | `imageUrl`    | string | Optional. If empty or broken, the notice shows a solid accent-colour block instead |
+| `showResults` | boolean | Optional. When `true`, the selected and waitlisted lists for all districts appear below the notice |
 
 > The notice card's link uses the document's Firestore ID, so detail pages work
 > for any notice you add. If the `notices` collection is empty, the page shows a

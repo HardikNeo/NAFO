@@ -56,6 +56,7 @@ The app reads notices from the `notices` collection. Each document has these fie
 | `date`        | string | `2026-08-05` (ISO format `YYYY-MM-DD`, used for sorting)         |
 | `description` | string | The notice body text                                             |
 | `imageUrl`    | string | Optional — a URL to an image. If missing, empty, or `null`, the notice shows a solid seafoam accent-colour block instead. The field must be named exactly `imageUrl` (variants like `imageURL` are also accepted). |
+| `showResults` | boolean | Optional — set to `true` to show the selected and waitlisted candidate lists for all districts below the notice. |
 
 To add a notice:
 1. Go to **Build → Firestore Database → Data**.
