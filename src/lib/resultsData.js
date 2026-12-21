@@ -81,7 +81,7 @@ export const resultsData = {
   },
   jumla: {
     showMarks: true,
-    note: "Further examinations will be conducted to select two more people for the competition.",
+    note: "Further examinations will be conducted to select 3 people from the selected group.",
     selected: [
       student("Samyhana Budha", 25.5),
       student("Ojaswi Neupane", 23),
